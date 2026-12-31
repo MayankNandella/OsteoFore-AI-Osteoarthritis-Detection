@@ -1,0 +1,75 @@
+<!-- STEP 1: PATIENT INFO -->
+  <section class="panel step" data-step="1" hidden>
+    <div class="stagger">
+      <h2 id="t-info-h" style="--i:0">Patient background</h2>
+      <p class="lede" id="t-info-p" style="--i:1">Basic details and risk factors.</p>
+
+      <div class="field-row" style="--i:2">
+        <div>
+          <label class="first" for="age" id="t-age-label">Age</label>
+          <input type="number" id="age" name="age" min="10" max="120" inputmode="numeric" autocomplete="off">
+        </div>
+        <div>
+          <label class="first" for="sex" id="t-sex-label">Sex</label>
+          <select id="sex" name="sex">
+            <option value="f" id="t-sex-f">Female</option>
+            <option value="m" id="t-sex-m">Male</option>
+            <option value="o" id="t-sex-o">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="--i:3">
+        <div class="lbl" id="t-bmi-label">Body build</div>
+        <div class="radio-row" role="radiogroup" aria-labelledby="t-bmi-label" data-group="bmi">
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="0" id="t-bmi-normal">Normal</button>
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="1" id="t-bmi-over">Overweight</button>
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="2" id="t-bmi-obese">Obese</button>
+        </div>
+      </div>
+
+      <div style="--i:4">
+        <div class="lbl" id="t-occ-label">Occupation type</div>
+        <div class="radio-row" role="radiogroup" aria-labelledby="t-occ-label" data-group="occupation">
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="0" id="t-occ-light">Light work</button>
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="1" id="t-occ-mod">Moderate physical labor</button>
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="2" id="t-occ-heavy">Heavy / farming / manual labor</button>
+        </div>
+      </div>
+
+      <div style="--i:5">
+        <div class="lbl" id="t-injury-label">Previous knee or joint injury</div>
+        <div class="radio-row" role="radiogroup" aria-labelledby="t-injury-label" data-group="injury">
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="0" id="t-injury-no">No</button>
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="1" id="t-injury-yes">Yes</button>
+        </div>
+      </div>
+
+      <div style="--i:6">
+        <div class="lbl" id="t-family-label">Family history of OA</div>
+        <div class="radio-row" role="radiogroup" aria-labelledby="t-family-label" data-group="family">
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="0" id="t-family-no">No</button>
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="1" id="t-family-yes">Yes</button>
+        </div>
+      </div>
+
+      <div style="--i:7">
+        <div class="lbl" id="t-diabetic-label">Diabetes</div>
+        <div class="radio-row" role="radiogroup" aria-labelledby="t-diabetic-label" data-group="diabetic">
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="0" id="t-diabetic-no">No</button>
+          <button type="button" class="radio-pill" role="radio" aria-checked="false" data-value="1" id="t-diabetic-yes">Yes</button>
+        </div>
+      </div>
+
+      <div class="form-block" style="--i:8">
+        <label for="comorbidities" id="t-comorbidity-label">Other medical conditions</label>
+        <textarea id="comorbidities" name="comorbidities" rows="3" spellcheck="false" placeholder="e.g. hypertension, thyroid disorder"></textarea>
+        <p class="helper" id="t-comorbidity-hint">Optional — list any other illnesses or ongoing treatments.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="t-back-1" data-go="0">Back</button>
+      <button type="button" class="btn btn-primary" id="t-next-1" data-go="2">Continue</button>
+    </div>
+  </section>

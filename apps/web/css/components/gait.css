@@ -1,0 +1,74 @@
+/* ============ WALKING GAIT STEP ============ */
+.walk-modes{
+  display:flex;gap:8px;margin:4px 0 16px;
+}
+.walk-mode{
+  flex:1;border:1px solid var(--hairline-strong);background:var(--surface-2);
+  border-radius:var(--r-control);padding:10px 12px;font-weight:600;font-size:.88rem;
+  color:var(--ink-mute);cursor:pointer;
+}
+.walk-mode.is-active{
+  background:var(--brand-wash);border-color:var(--brand);color:var(--brand);
+}
+
+.walk-live-frame,.walk-preview-frame{
+  position:relative;
+  border:1px solid var(--hairline);
+  border-radius:var(--r-card);
+  background:#0B0F0E;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  display:grid;place-items:center;
+}
+.walk-live-frame video,.walk-preview-frame video{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.walk-preview-frame video{object-fit:contain;}
+.walk-live-frame video{transform:scaleX(-1);}
+
+.walk-live-overlay{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:10px 14px;
+  background:linear-gradient(transparent, rgba(0,0,0,.72));
+  color:#fff;font-size:.82rem;font-weight:500;
+}
+.walk-progress{
+  position:absolute;left:12px;right:12px;bottom:8px;height:6px;
+  border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;
+}
+.walk-progress i{
+  display:block;height:100%;width:0;background:#3dd68c;
+  transition:width .08s linear;
+}
+
+.gait-metrics .metric.nl .metric-value{color:var(--low);}
+.gait-metrics .metric.el .metric-value{color:var(--brand);}
+.gait-metrics .metric.md .metric-value{color:var(--moderate);}
+.gait-metrics .metric.sv .metric-value{color:var(--veryhigh);}
+
+.gait-prob-grid{margin-top:16px;display:grid;gap:8px;}
+.gait-prob{
+  display:grid;grid-template-columns:42px 1fr minmax(90px,2.2fr) 48px;
+  gap:8px;align-items:center;font-size:.8rem;
+}
+.gait-prob-code{
+  font-weight:700;font-family:var(--font-display);letter-spacing:.04em;
+}
+.gait-prob-name{color:var(--ink-mute);}
+.gait-prob-track{
+  height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;
+}
+.gait-prob-track i{
+  display:block;height:100%;width:100%;
+  transform-origin:left;
+  transform:scaleX(var(--v,0));
+  background:var(--brand);border-radius:inherit;
+}
+.gait-prob.is-winner .gait-prob-code{color:var(--brand);}
+.gait-prob-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+
+@media(max-width:560px){
+  .gait-prob{grid-template-columns:42px 1fr 48px;grid-template-rows:auto auto;}
+  .gait-prob-name{display:none;}
+  .gait-prob-track{grid-column:1 / -2;}
+}

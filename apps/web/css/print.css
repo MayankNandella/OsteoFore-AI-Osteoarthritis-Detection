@@ -1,0 +1,12 @@
+/* ============ PRINT ============ */
+  @media print{
+    header.site,.progress-wrap,.actions,.icon-btn,select#langSwitch,.skip-link,.page-bg,.feature-grid,.stats-strip,.hero-visual,.progress-steps{display:none !important;}
+    body{background:#fff;color:#000;font-size:12px;}
+    .panel,.score-card{
+      box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid;
+    }
+    .app{padding:0;max-width:none;}
+    .bar-fill{transform:scaleX(var(--v,0)) !important;}
+    footer.site{text-align:center;padding:20px;}
+    .footer-grid{justify-content:center;}
+  }

@@ -1,0 +1,13 @@
+/* ============ PANELS ============ */
+  .panel{
+    background:var(--card);
+    border:1px solid var(--hairline);
+    border-radius:var(--r-card);
+    padding:30px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow-sm);
+  }
+  @media(max-width:560px){.panel{padding:22px 18px;}}
+  .panel p.lede{color:var(--ink-soft);margin:-2px 0 22px;max-width:62ch;}
+
+  .step[hidden]{display:none !important;}

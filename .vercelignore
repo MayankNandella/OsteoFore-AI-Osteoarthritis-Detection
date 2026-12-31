@@ -1,0 +1,10 @@
+# Deploy only the static web app. Do not skip apps/web/models (ONNX + JSON).
+apps/web-react
+apps/api
+model
+.git
+.venv
+venv
+**/node_modules
+**/.venv
+**/__pycache__

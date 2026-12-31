@@ -1,0 +1,83 @@
+/* ============ FORM ============ */
+  label,.lbl{display:block;font-weight:600;font-size:.88rem;margin:20px 0 7px;color:var(--ink);}
+  label.first,.lbl.first{margin-top:0;}
+  input[type=text],input[type=number],input[type=date],select,textarea{
+    width:100%;padding:11px 13px;
+    border:1px solid var(--hairline-strong);
+    border-radius:var(--r-control);
+    font-family:var(--font-ui);font-size:.95rem;
+    background:var(--card);color:var(--ink);
+    transition:border-color .18s var(--ease),box-shadow .18s var(--ease);
+  }
+  input::placeholder{color:var(--ink-mute);opacity:1;}
+  input[type=text]:hover,input[type=number]:hover,select:hover{border-color:var(--hairline-strong);}
+  input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:none;
+    border-color:var(--brand);
+    box-shadow:0 0 0 3px var(--brand-wash);
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:520px){.field-row{grid-template-columns:1fr;}}
+  .helper{font-size:.8rem;color:var(--ink-mute);margin-top:6px;}
+  fieldset{border:none;padding:0;margin:0;}
+  legend{padding:0;}
+
+  /* ============ SEGMENTED CHOICES ============ */
+  .radio-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;}
+  .radio-pill{
+    border:1px solid var(--hairline-strong);
+    border-radius:var(--r-pill);
+    padding:9px 17px;font-size:.86rem;font-weight:500;
+    font-family:var(--font-ui);
+    background:var(--card);color:var(--ink-soft);
+    cursor:pointer;
+    transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .14s var(--ease);
+  }
+  .radio-pill:hover{border-color:var(--brand);color:var(--brand);}
+  .radio-pill:active{transform:scale(.97);}
+  .radio-pill[aria-checked="true"]{
+    background:var(--brand);color:var(--brand-on);border-color:var(--brand);font-weight:600;
+  }
+
+  .likert{display:flex;gap:6px;margin-top:8px;}
+  @media(max-width:560px){.likert{flex-wrap:wrap;}}
+  .likert button{
+    flex:1;min-width:62px;
+    padding:11px 6px;
+    border:1px solid var(--hairline-strong);
+    background:var(--card);
+    border-radius:var(--r-control);
+    font-family:var(--font-ui);font-size:.8rem;font-weight:500;
+    cursor:pointer;color:var(--ink-soft);
+    transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .14s var(--ease);
+  }
+  .likert button:hover{border-color:var(--brand);color:var(--brand);}
+  .likert button:active{transform:scale(.96);}
+  .likert button[aria-checked="true"]{
+    background:var(--brand);border-color:var(--brand);color:var(--brand-on);font-weight:600;
+  }
+
+  .q-block{
+    border-top:1px solid var(--hairline);
+    padding-top:18px;margin-top:18px;
+  }
+  .q-block:first-of-type{border-top:none;margin-top:0;padding-top:0;}
+  .q-text{font-weight:600;font-size:.93rem;margin-bottom:2px;display:flex;gap:9px;}
+  .q-num{color:var(--ink-mute);font-variant-numeric:tabular-nums;flex-shrink:0;font-weight:500;}
+
+  /* ============ BUTTONS ============ */
+  .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;}
+  button.btn{
+    font-family:var(--font-ui);font-weight:600;font-size:.9rem;
+    padding:12px 22px;border-radius:var(--r-control);border:1px solid transparent;
+    cursor:pointer;
+    transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .14s var(--ease),opacity .2s var(--ease);
+  }
+  button.btn:active{transform:translateY(1px) scale(.99);}
+  .btn-primary{background:var(--brand);color:var(--brand-on);}
+  .btn-primary:hover{background:var(--brand-hover);}
+  .btn-secondary{background:transparent;color:var(--ink-soft);border-color:var(--hairline-strong);}
+  .btn-secondary:hover{border-color:var(--ink-soft);color:var(--ink);}
+  .btn-ghost{background:transparent;color:var(--brand);border-color:transparent;padding:12px 14px;}
+  .btn-ghost:hover{background:var(--brand-wash);}
+  button.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}

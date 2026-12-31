@@ -1,0 +1,15 @@
+{
+  "name": "osteofore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Osteofore — offline-first osteoarthritis risk screening (SIH 2026)",
+  "scripts": {
+    "dev:web": "npx --yes serve apps/web -p 3000",
+    "dev:api": "cd apps/api && python -m uvicorn app.main:app --reload --port 8000",
+    "dev:react": "npm run dev --prefix apps/web-react",
+    "build:react": "npm run build --prefix apps/web-react"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

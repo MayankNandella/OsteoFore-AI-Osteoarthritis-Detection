@@ -1,0 +1,84 @@
+<!-- STEP 4: WALKING GAIT OA ASSESSMENT -->
+  <section class="panel step" data-step="4" hidden>
+    <div class="stagger">
+      <h2 id="t-walk-h" style="--i:0">Walking gait assessment</h2>
+      <p class="lede" id="t-walk-p" style="--i:1">Upload a short side-view walking video, or record a live walk on the camera. The pose model estimates OA stage: NL (normal), EL (early), MD (moderate), or SV (severe).</p>
+
+      <div class="walk-modes" role="tablist" aria-label="Capture method" style="--i:2">
+        <button type="button" class="walk-mode is-active" id="t-walk-tab-upload" data-walk-mode="upload">Upload video</button>
+        <button type="button" class="walk-mode" id="t-walk-tab-live" data-walk-mode="live">Live camera</button>
+      </div>
+
+      <div id="walkUploadPane" style="--i:3">
+        <div class="dropzone" id="gaitDrop" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m10 9 5 3-5 3z"/>
+          </svg>
+          <div class="dz-title" id="t-walk-drop-title">Add a walking video</div>
+          <div class="dz-hint" id="t-walk-drop-hint">MP4, MOV or WebM, up to 40 MB. Side view, full body, a few seconds of walking.</div>
+          <input type="file" id="gaitInput" class="visually-hidden" accept="video/mp4,video/quicktime,video/webm,video/x-msvideo,.mp4,.mov,.webm,.avi">
+        </div>
+      </div>
+
+      <div id="walkLivePane" hidden style="--i:3">
+        <div class="walk-live-frame">
+          <video id="gaitLive" playsinline muted autoplay></video>
+          <div class="walk-live-overlay" id="gaitLiveHud">
+            <span id="t-walk-live-hint">Stand sideways with your full body in frame, then record a 5-second walk.</span>
+          </div>
+          <div class="walk-progress" id="gaitLiveProgress" hidden><i></i></div>
+        </div>
+        <div class="xray-actions">
+          <button type="button" class="btn btn-secondary" id="t-walk-cam-start">Start camera</button>
+          <button type="button" class="btn btn-primary" id="t-walk-record" disabled>Record 5s walk</button>
+          <button type="button" class="btn btn-secondary" id="t-walk-cam-stop" hidden>Stop camera</button>
+        </div>
+      </div>
+
+      <div id="gaitPreviewWrap" hidden>
+        <div class="walk-preview-frame">
+          <video id="gaitPreview" controls playsinline></video>
+        </div>
+        <div class="xray-actions">
+          <button type="button" class="btn btn-secondary" id="t-walk-replace">Replace video</button>
+          <button type="button" class="btn btn-primary" id="t-walk-analyze">Analyze walk</button>
+        </div>
+      </div>
+
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5.5l-8-3-8 3V12c0 6 8 10 8 10z"/>
+        </svg>
+        <span id="t-walk-privacy">The walk video stays in this browser. Pose landmarks are read on-device and classified with the gait model. This is a screening aid, not a diagnosis.</span>
+      </div>
+
+      <div class="analysis" id="gaitAnalysisPanel" style="--i:4">
+        <div class="analysis-head">
+          <h3 id="t-walk-analysis-h">Gait model output</h3>
+          <span class="status-chip" id="gaitStatus">Not run</span>
+        </div>
+        <div class="metric-grid gait-metrics">
+          <div class="metric pending" id="gaitMetricClass">
+            <div class="metric-label" id="t-walk-metric-class">OA class</div>
+            <div class="metric-value" data-empty="--">--</div>
+          </div>
+          <div class="metric pending" id="gaitMetricLabel">
+            <div class="metric-label" id="t-walk-metric-label">Classification</div>
+            <div class="metric-value" data-empty="--">--</div>
+          </div>
+          <div class="metric pending" id="gaitMetricConf">
+            <div class="metric-label" id="t-walk-metric-conf">Confidence</div>
+            <div class="metric-value" data-empty="--">--</div>
+          </div>
+        </div>
+        <div class="gait-prob-grid" id="gaitProbs" aria-label="Class probabilities"></div>
+        <p class="analysis-msg" id="gaitMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="t-back-4" data-go="3">Back</button>
+      <button type="button" class="btn btn-primary" id="t-next-4" data-go="5">Continue</button>
+    </div>
+  </section>

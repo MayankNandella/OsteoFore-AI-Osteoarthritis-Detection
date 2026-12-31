@@ -1,0 +1,84 @@
+/* ============ TOKENS ============ */
+  :root{
+    color-scheme:light;
+    --surface:#F7F9F8;
+    --surface-2:#EDF2F0;
+    --card:#FFFFFF;
+    --ink:#10201D;
+    --ink-soft:#42524E;
+    --ink-mute:#6B7A76;
+    --brand:#0F5C55;
+    --brand-hover:#0B443F;
+    --brand-wash:#E6F0EE;
+    --brand-on:#FFFFFF;
+    --hairline:#DCE5E2;
+    --hairline-strong:#C6D3CF;
+
+    --low:#2F7A4C;      --low-wash:#E4F1E9;
+    --moderate:#8A6114; --moderate-wash:#F6ECD8;
+    --high:#A84A22;     --high-wash:#F8E8DF;
+    --veryhigh:#93262C; --veryhigh-wash:#F8E2E3;
+
+    --r-card:16px;
+    --r-control:10px;
+    --r-pill:12px;
+
+    --shadow-sm:0 1px 2px rgba(16,32,29,.05), 0 1px 3px rgba(16,32,29,.04);
+    --shadow-md:0 6px 20px rgba(16,32,29,.07), 0 1px 3px rgba(16,32,29,.05);
+
+    --ease:cubic-bezier(.16,1,.3,1);
+    --dur:.42s;
+
+    --font-ui:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Bengali',system-ui,sans-serif;
+    --font-display:'Outfit','Noto Sans Devanagari','Noto Sans Bengali',system-ui,sans-serif;
+  }
+
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --surface:#0D1513;
+    --surface-2:#121D1A;
+    --card:#16211F;
+    --ink:#E8EFEC;
+    --ink-soft:#A9BAB5;
+    --ink-mute:#7E918C;
+    --brand:#3FA79A;
+    --brand-hover:#57BFB1;
+    --brand-wash:#15302C;
+    --brand-on:#04211E;
+    --hairline:#243330;
+    --hairline-strong:#324541;
+
+    --low:#6FD196;      --low-wash:#12291D;
+    --moderate:#E8B84B; --moderate-wash:#2B2312;
+    --high:#F0956A;     --high-wash:#2E1D14;
+    --veryhigh:#F27B7B; --veryhigh-wash:#2E1618;
+
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+    --shadow-md:0 8px 24px rgba(0,0,0,.36);
+  }
+
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --surface:#0D1513;
+      --surface-2:#121D1A;
+      --card:#16211F;
+      --ink:#E8EFEC;
+      --ink-soft:#A9BAB5;
+      --ink-mute:#7E918C;
+      --brand:#3FA79A;
+      --brand-hover:#57BFB1;
+      --brand-wash:#15302C;
+      --brand-on:#04211E;
+      --hairline:#243330;
+      --hairline-strong:#324541;
+
+      --low:#6FD196;      --low-wash:#12291D;
+      --moderate:#E8B84B; --moderate-wash:#2B2312;
+      --high:#F0956A;     --high-wash:#2E1D14;
+      --veryhigh:#F27B7B; --veryhigh-wash:#2E1618;
+
+      --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+      --shadow-md:0 8px 24px rgba(0,0,0,.36);
+    }
+  }
